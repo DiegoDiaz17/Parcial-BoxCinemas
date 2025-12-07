@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BoxCinemas - Sistema de Ventas</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="app-header">
+        <div class="brand">
+            <span class="brand-icon">🎬</span>
+            <div>
+                <h1>BoxCinemas</h1>
+                <p>Sistema de Gestión de Ventas</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navegación -->
+    <nav class="navbar">
+        <button class="nav-btn active" onclick="app.irDashboard()">📊 Dashboard</button>
+        <button class="nav-btn" onclick="app.irCartelera()">🎞️ Cartelera</button>
+        <button class="nav-btn" onclick="app.irVentas()">🎫 Ventas</button>
+        <button class="nav-btn" onclick="app.irReportes()">📈 Reportes</button>
+    </nav>
+
+    <main class="container">
+        <!-- ========== DASHBOARD ========== -->
+        <section id="dashboard" class="section active">
+            <h2 class="section-title">📊 Tablero de Control</h2>
+            <div id="alertGlobal"></div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="statNiños">0</div>
+                    <div class="stat-label">Niños Asistentes</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="statAdultos">0</div>
+                    <div class="stat-label">Adultos Asistentes</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="statTotalPersonas">0</div>
+                    <div class="stat-label">Total de Personas</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="statTotalVentas">0</div>
+                    <div class="stat-label">Total de Ventas</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>📋 Últimas Ventas Registradas</h3>
+                <div class="table-container">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Cédula</th>
+                                <th>Película</th>
+                                <th>Niños</th>
+                                <th>Adultos</th>
+                                <th>Total Personas</th>
+                                <th>Monto</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaVentas">
+                            <tr><td colspan="6" style="text-align: center;">No hay ventas</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== CARTELERA ========== -->
+        <section id="cartelera" class="section">
+            <h2 class="section-title">🎞️ Gestión de Cartelera</h2>
+            <div id="alertCartelera"></div>
+
+            <div class="card">
+                <h3>➕ Agregar Película</h3>
+                <form id="formAgregarPelicula" class="form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Código</label>
+                            <input type="text" id="peliculaCodigo" placeholder="Ej: AVG001" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Nombre</label>
+                            <input type="text" id="peliculaNombre" placeholder="Ej: Avengers" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Precio Infantil ($)</label>
+                            <input type="number" id="peliculaPrecioInf" step="0.01" min="0" placeholder="8.50" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Precio Adulto ($)</label>
+                            <input type="number" id="peliculaPrecioAd" step="0.01" min="0" placeholder="12.00" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Agregar Película</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h3>🎬 Películas en Cartelera</h3>
+                <div class="table-container">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Código</th>
+                                <th>Nombre</th>
+                                <th>Precio Infantil</th>
+                                <th>Precio Adulto</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaCartelera">
+                            <tr><td colspan="4">Cargando películas...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== VENTAS ========== -->
+        <section id="ventas" class="section">
+            <h2 class="section-title">🎫 Registro de Ventas</h2>
+            <div id="alertVentas"></div>
+
+            <div class="card">
+                <h3>💰 Nueva Venta</h3>
+                <form id="formVenta" class="form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Cédula del Pagador</label>
+                            <input type="number" id="ventaCedula" placeholder="12345678" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Película</label>
+                            <select id="selectPelicula" required>
+                                <option value="">-- Selecciona --</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Cantidad de Niños</label>
+                            <input type="number" id="ventaNiños" min="0" value="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Cantidad de Adultos</label>
+                            <input type="number" id="ventaAdultos" min="0" value="0" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-success">Registrar Venta</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h3>📊 Ventas Registradas</h3>
+                <div class="table-container">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Cédula</th>
+                                <th>Película</th>
+                                <th>Niños</th>
+                                <th>Adultos</th>
+                                <th>Total Personas</th>
+                                <th>Monto</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaVentas">
+                            <tr><td colspan="6">No hay ventas</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== REPORTES ========== -->
+        <section id="reportes" class="section">
+            <h2 class="section-title">📈 Reportes y Análisis</h2>
+            <div id="alertReportes"></div>
+
+            <div class="card">
+                <h3>🎬 Películas Vistas por Cédula</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <input type="number" id="buscarCedula" placeholder="Ingresa cédula" min="1000000">
+                    </div>
+                    <button id="btnPeliculasCedula" class="btn btn-primary">Buscar</button>
+                </div>
+                <div class="table-container">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Código</th>
+                                <th>Película</th>
+                                <th>Niños</th>
+                                <th>Adultos</th>
+                                <th>Monto Pagado</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaReportePeliculas">
+                            <tr><td colspan="5">Busca una cédula</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>👥 Asistentes a una Película</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <select id="buscarPelicula">
+                            <option value="">-- Selecciona película --</option>
+                        </select>
+                    </div>
+                    <button id="btnAsistentesPelicula" class="btn btn-primary">Buscar</button>
+                </div>
+                <div class="table-container">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Cédula Pagador</th>
+                                <th>Cant. Personas</th>
+                                <th>Total Pagado</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaReporteAsistentes">
+                            <tr><td colspan="3">Busca una película</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>💵 Monto Total Vendido por Película</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <select id="buscarPeliculaMonto">
+                            <option value="">-- Selecciona película --</option>
+                        </select>
+                    </div>
+                    <button id="btnMontoVendidoPelicula" class="btn btn-primary">Calcular</button>
+                </div>
+                <div class="table-container">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Película</th>
+                                <th>Monto Total Vendido</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaReporteMonto">
+                            <tr><td colspan="2">Selecciona una película</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script type="module" src="./dist/Cl_index.js"></script>
+</body>
+</html>
